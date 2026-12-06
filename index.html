@@ -18,14 +18,17 @@
         <span class="header-mark" aria-hidden="true">🖩</span>
       </header>
 
-      <div
-        class="display"
-        id="display"
-        role="status"
-        aria-live="polite"
-        aria-label="Calculator display"
-      >
-        0
+      <div class="display-panel">
+        <p class="display-caption" id="display-caption" aria-hidden="true">Ready</p>
+        <div
+          class="display"
+          id="display"
+          role="status"
+          aria-live="polite"
+          aria-label="Calculator display"
+        >
+          0
+        </div>
       </div>
 
       <div class="buttons" aria-label="Calculator buttons">
@@ -67,7 +70,7 @@
           AC
         </button>
       </div>
-      <p class="keyboard-hint">Keyboard: numbers · + − × ÷ · Enter · Esc</p>
+      <p class="keyboard-hint">Type to calculate <span aria-hidden="true">·</span> Backspace deletes <span aria-hidden="true">·</span> Esc clears</p>
     </main>
   </body>
 </html>

@@ -1,6 +1,7 @@
 "use strict";
 
 const display = document.querySelector("#display");
+const caption = document.querySelector("#display-caption");
 const buttons = document.querySelector(".buttons");
 
 let currentInput = "";
@@ -10,6 +11,9 @@ let replaceInput = false;
 
 function render(value = currentInput || "0") {
   display.textContent = value;
+  caption.textContent = pendingOperator
+    ? `${format(storedValue)} ${pendingOperator}`
+    : "Ready";
 }
 
 function clear() {
@@ -25,6 +29,13 @@ function enterDigit(digit) {
   replaceInput = false;
   if (currentInput.replace(".", "").length >= 15) return;
   currentInput = currentInput === "0" ? digit : currentInput + digit;
+  render();
+}
+
+function deleteDigit() {
+  if (currentInput === "Error") return clear();
+  if (replaceInput) replaceInput = false;
+  currentInput = currentInput.slice(0, -1);
   render();
 }
 
@@ -57,6 +68,7 @@ function showResult(value) {
     replaceInput = true;
     return false;
   }
+  // Keep the display readable while hiding typical floating-point noise.
   currentInput = format(value);
   render(currentInput);
   return true;
@@ -77,6 +89,7 @@ function chooseOperator(op) {
   pendingOperator = op;
   currentInput = "";
   replaceInput = false;
+  render();
 }
 
 function equals() {
@@ -107,5 +120,8 @@ document.addEventListener("keydown", (event) => {
   } else if (event.key === "Enter" || event.key === "=") {
     event.preventDefault();
     equals();
-  } else if (event.key === "Escape" || event.key === "Backspace") clear();
+  } else if (event.key === "Backspace") {
+    event.preventDefault();
+    deleteDigit();
+  } else if (event.key === "Escape") clear();
 });
